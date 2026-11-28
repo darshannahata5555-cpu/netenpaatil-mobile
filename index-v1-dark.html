@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0D14">
+<title>Neten Paatil – Entrepreneur</title>
+<meta name="description" content="Neten Paatil: Pune-based entrepreneur leading a ₹150 Cr+ group of ten companies across industrial supply, polymers, fasteners, defence, real estate and skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero1.jpg">
+<style>
+:root{
+  --ink:#0A0D14; --ink-2:#111621; --ink-3:#1A2130; --line:rgba(255,255,255,.09);
+  --paper:#F4F1EA; --paper-2:#EAE5DA; --text:#E9ECF2; --muted:#9AA3B2; --muted-dark:#5B6170;
+  --gold:#C9A35C; --gold-2:#E4C88E; --gold-soft:rgba(201,163,92,.14);
+  --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  --display:"Barlow Condensed",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#05070B}
+body{font-family:var(--body);color:var(--text);background:var(--ink);line-height:1.6;font-size:15.5px;
+  max-width:480px;margin:0 auto;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 0 80px rgba(0,0,0,.6)}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:fixed;top:-60px;left:12px;z-index:200;background:var(--gold);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ---------- Loader ---------- */
+.loader{position:fixed;inset:0;z-index:300;background:var(--ink);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .6s}
+.loader.done{opacity:0;visibility:hidden}
+.loader img{width:170px;opacity:0;animation:fadeUp .8s var(--ease) .1s forwards}
+.loader .bar{width:120px;height:2px;background:var(--line);margin:22px auto 0;overflow:hidden;border-radius:2px}
+.loader .bar i{display:block;height:100%;width:40%;background:var(--gold);animation:load 1.1s var(--ease) infinite}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+
+/* ---------- Header ---------- */
+.hdr{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;padding:14px 20px;padding-top:max(14px,env(safe-area-inset-top));
+  transition:background .4s,backdrop-filter .4s,padding .4s,transform .45s var(--ease)}
+.hdr.scrolled{background:rgba(10,13,20,.9);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line);padding-block:10px}
+.hdr.hide{transform:translate(-50%,-100%)}
+.hdr .logo img{height:26px;width:auto}
+.burger{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+.burger .lines{display:block;width:18px}
+.burger .lines>span{display:block;width:18px;height:1.6px;background:#fff;border-radius:2px;transition:transform .45s var(--ease)}
+.burger .lines>span+span{margin-top:5px}
+body.menu-open .burger .lines>span:first-child{transform:translateY(3.3px) rotate(45deg)}
+body.menu-open .burger .lines>span:last-child{transform:translateY(-3.3px) rotate(-45deg)}
+
+/* ---------- Menu ---------- */
+.menu{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:90;background:var(--ink);
+  clip-path:circle(0% at calc(100% - 42px) 36px);transition:clip-path .8s var(--ease);display:flex;flex-direction:column;
+  padding:110px 24px calc(32px + var(--safe-b))}
+body.menu-open .menu{clip-path:circle(150% at calc(100% - 42px) 36px)}
+.menu::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 100% 0%,rgba(201,163,92,.16),transparent 60%);pointer-events:none}
+.menu nav a{display:flex;align-items:baseline;gap:14px;font-family:var(--display);font-weight:600;font-size:46px;line-height:1.15;text-transform:uppercase;
+  letter-spacing:.01em;padding:6px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(30px);transition:opacity .5s,transform .7s var(--ease),color .3s}
+.menu nav a small{font-family:var(--body);font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.1em}
+.menu nav a:active{color:var(--gold)}
+body.menu-open .menu nav a{opacity:1;transform:none}
+body.menu-open .menu nav a:nth-child(1){transition-delay:.25s}
+body.menu-open .menu nav a:nth-child(2){transition-delay:.31s}
+body.menu-open .menu nav a:nth-child(3){transition-delay:.37s}
+body.menu-open .menu nav a:nth-child(4){transition-delay:.43s}
+body.menu-open .menu nav a:nth-child(5){transition-delay:.49s}
+.menu-foot{margin-top:auto;opacity:0;transition:opacity .6s .55s}
+body.menu-open .menu-foot{opacity:1}
+.menu-foot p{color:var(--muted);font-size:13px;margin-bottom:14px}
+.menu-foot a.mail{display:block;font-size:17px;font-weight:600;margin-bottom:18px}
+
+.socials{display:flex;gap:10px}
+.socials a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.socials a:active{transform:scale(.92);background:var(--gold-soft);border-color:var(--gold)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:71% 30%;transform:scale(1.15);animation:kenburns 14s ease-out forwards}
+@keyframes kenburns{to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(10,13,20,.55) 0%,rgba(10,13,20,0) 22%,rgba(10,13,20,.15) 42%,rgba(10,13,20,.86) 68%,var(--ink) 100%)}
+.hero-in{position:relative;z-index:2;padding:0 20px calc(34px + var(--safe-b));width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2)}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(68px,22vw,96px);line-height:.86;letter-spacing:-.005em;margin:14px 0 16px}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:block;transform:translateY(105%)}
+.hero h1 .gold{color:transparent;-webkit-text-stroke:1.3px var(--gold-2)}
+.ready .hero h1 .ln span{animation:rise 1.1s var(--ease) forwards}
+.ready .hero h1 .ln:nth-child(2) span{animation-delay:.12s}
+.hero p.lead{color:#C8CEDA;font-size:15.5px;max-width:34ch}
+.hero .cta-row{display:flex;gap:10px;margin-top:24px}
+.hero .fade{opacity:0;transform:translateY(18px)}
+.ready .hero .fade{animation:fadeUp .9s var(--ease) forwards}
+.ready .hero .fade.d1{animation-delay:.35s}.ready .hero .fade.d2{animation-delay:.5s}.ready .hero .fade.d3{animation-delay:.65s}.ready .hero .fade.d4{animation-delay:.8s}
+@keyframes rise{to{transform:none}}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.scroll-cue{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{to{top:110%}}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:999px;font-weight:700;font-size:14.5px;letter-spacing:.01em;
+  transition:transform .3s var(--ease),background .3s,box-shadow .3s;position:relative;overflow:hidden;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#1A1406;box-shadow:0 10px 30px -10px rgba(201,163,92,.6)}
+.btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4s ease-in-out 2s infinite}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn-ghost{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-line{border:1px solid rgba(10,13,20,.2);color:var(--ink)}
+.btn.full{width:100%}
+.hero .btn{flex:1}
+
+/* ---------- Sections ---------- */
+section{position:relative}
+.sec{padding:88px 0}
+.sec-head{margin-bottom:34px}
+.sec-head h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:46px;line-height:.95;margin-top:12px;letter-spacing:.003em}
+.sec-head p{color:var(--muted);margin-top:14px}
+.light{background:var(--paper);color:var(--ink)}
+.light .eyebrow{color:#9A7834}
+.light .sec-head p{color:var(--muted-dark)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-scale{opacity:0;transform:scale(.94);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.rv-scale.in{opacity:1;transform:none}
+
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:-6px}
+.stat{background:var(--ink-2);padding:22px 18px}
+.stat b{display:block;font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:#fff}
+.stat b em{font-style:normal;color:var(--gold)}
+.stat>span{display:block;color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.4}
+
+/* ---------- Quote carousel ---------- */
+.quotes{padding:70px 0 0}
+.q-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.q-track::-webkit-scrollbar{display:none}
+.q-card{flex:0 0 88%;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;position:relative;background:var(--ink-3);
+  transition:transform .6s var(--ease),opacity .6s}
+.q-card img{width:100%;height:100%;object-fit:cover}
+.q-card:not(.active){transform:scale(.94);opacity:.55}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:18px}
+.dots button{width:7px;height:7px;border-radius:7px;background:rgba(255,255,255,.22);transition:width .5s var(--ease),background .3s;padding:0}
+.dots button.on{width:26px;background:var(--gold)}
+.dots button::before{content:"";display:block;width:100%;height:100%;padding:10px;margin:-10px}
+
+/* ---------- About ---------- */
+.portrait{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.4;margin-bottom:30px;box-shadow:0 30px 60px -30px rgba(10,13,20,.45)}
+.portrait img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);object-position:50% 40%}
+.portrait .tag{position:absolute;left:14px;bottom:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(10,13,20,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-radius:14px;padding:12px 14px;border:1px solid rgba(255,255,255,.12)}
+.portrait .tag b{display:block;font-size:14.5px}
+.portrait .tag small{color:#C2C8D4;font-size:12px}
+.portrait .tag .pulse{width:10px;height:10px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.about-copy p{color:#3A3F4B;margin-bottom:16px}
+.about-copy p:first-child{font-size:19px;line-height:1.5;color:var(--ink);font-weight:500}
+.pillars{display:grid;gap:10px;margin:26px 0}
+.pillar{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:16px;border:1px solid rgba(10,13,20,.06)}
+.pillar .ic{width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--gold-2);display:grid;place-items:center;flex:none}
+.pillar .ic svg{width:19px;height:19px}
+.pillar b{display:block;font-size:15px}
+.pillar span{color:var(--muted-dark);font-size:13.5px;line-height:1.5}
+.btn-stack{display:grid;gap:10px}
+
+/* ---------- Journey ---------- */
+.journey{background:var(--ink)}
+.markets{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.markets span{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#D3D8E2}
+.tl{position:relative;padding-left:34px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+.tl .prog{position:absolute;left:7px;top:6px;width:2px;height:0;background:linear-gradient(var(--gold-2),var(--gold));border-radius:2px;box-shadow:0 0 12px rgba(201,163,92,.6)}
+.tl-item{position:relative;padding-bottom:30px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-33px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid #39404E;transition:border-color .5s,background .5s,box-shadow .5s}
+.tl-item.lit::before{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 5px rgba(201,163,92,.18)}
+.tl-yr{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--gold)}
+.tl-card{margin-top:8px;background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tl-card h3{font-size:17px;font-weight:700;line-height:1.35}
+.tl-card p{color:var(--muted);font-size:14px;margin-top:6px}
+.tl-card.hl{background:linear-gradient(160deg,#1C1A14,#12151D 60%);border-color:rgba(201,163,92,.35)}
+.tl-card .big{font-family:var(--display);font-size:52px;font-weight:700;line-height:1;color:var(--gold-2);margin:4px 0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:11.5px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#CDD3DE}
+
+/* ---------- Companies ---------- */
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 22px;padding:2px 20px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;height:38px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid rgba(10,13,20,.14);color:#3A3F4B;transition:all .35s var(--ease)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters button span{opacity:.5;margin-left:4px;font-weight:500}
+.co-list{display:grid;gap:12px}
+.co{background:#fff;border-radius:var(--r);border:1px solid rgba(10,13,20,.07);overflow:hidden;transition:opacity .45s var(--ease),transform .45s var(--ease),box-shadow .4s}
+.co.out{display:none}
+.co.pop{animation:pop .55s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.co-top{display:flex;align-items:center;gap:14px;padding:16px;width:100%;text-align:left}
+.co-logo{width:76px;height:58px;border-radius:12px;background:var(--paper);display:grid;place-items:center;flex:none;padding:8px;overflow:hidden}
+.co-logo.wide img{transform:scale(1.32)}
+.co-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.co-logo.txt{font-family:var(--display);font-weight:700;font-size:22px;color:#9A7834}
+.co-meta{flex:1;min-width:0}
+.co-meta small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9A7834}
+.co-meta h3{font-size:16px;font-weight:700;line-height:1.3;margin-top:2px}
+.co-x{width:32px;height:32px;border-radius:50%;border:1px solid rgba(10,13,20,.12);display:grid;place-items:center;flex:none;transition:transform .5s var(--ease),background .3s}
+.co-x svg{width:14px;height:14px}
+.co.open .co-x{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
+.co-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.co.open .co-body{grid-template-rows:1fr}
+.co-body>div{overflow:hidden}
+.co-body .inner{padding:0 16px 18px;color:#4A505C;font-size:14.5px}
+.co-body a{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;font-size:13.5px;color:var(--ink);border-bottom:1.5px solid var(--gold);padding-bottom:2px}
+.co-body a svg{width:13px;height:13px}
+
+/* ---------- Clients ---------- */
+.clients{background:var(--paper-2);padding:80px 0;overflow:hidden;color:var(--ink)}
+.clients .sec-head{padding:0 20px}
+.marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee+.marquee{margin-top:12px}
+.m-track{display:flex;gap:12px;padding-right:12px;flex:none;animation:marq 38s linear infinite}
+.marquee.rev .m-track{animation-direction:reverse;animation-duration:44s}
+@keyframes marq{to{transform:translateX(-100%)}}
+.m-track div{width:132px;height:76px;background:#fff;border-radius:14px;display:grid;place-items:center;flex:none;border:1px solid rgba(10,13,20,.05)}
+.m-track img{width:118px;height:66px;object-fit:contain}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--ink);overflow:hidden}
+.contact::before{content:"";position:absolute;width:420px;height:420px;right:-200px;top:-120px;background:radial-gradient(circle,rgba(201,163,92,.18),transparent 65%);pointer-events:none}
+.info{display:grid;gap:10px;margin-bottom:26px}
+.info a{display:flex;gap:14px;align-items:flex-start;background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:16px;transition:border-color .3s,transform .3s var(--ease)}
+.info a:active{transform:scale(.98);border-color:var(--gold)}
+.info .ic{width:42px;height:42px;border-radius:12px;background:var(--gold-soft);color:var(--gold-2);display:grid;place-items:center;flex:none}
+.info .ic svg{width:19px;height:19px}
+.info small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.info b{display:block;font-weight:600;font-size:15px;margin-top:3px;line-height:1.45}
+.info em{font-style:normal;color:var(--gold-2);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;margin-top:6px}
+form{background:var(--ink-2);border:1px solid var(--line);border-radius:22px;padding:22px 18px}
+form h3{font-family:var(--display);font-size:28px;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+form > p{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.field{position:relative;margin-bottom:12px}
+.field input,.field textarea{width:100%;background:var(--ink);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:#fff;font:inherit;font-size:16px;
+  padding:24px 16px 10px;transition:border-color .3s,box-shadow .3s;-webkit-appearance:none}
+.field textarea{min-height:130px;resize:vertical}
+.field label{position:absolute;left:16px;top:17px;color:var(--muted);font-size:15px;pointer-events:none;transition:all .3s var(--ease);transform-origin:left top}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,163,92,.12)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{transform:translateY(-9px) scale(.74);color:var(--gold-2)}
+.field.err input,.field.err textarea{border-color:#F87171;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+form .btn{margin-top:6px}
+
+/* ---------- Footer ---------- */
+footer{background:#06080D;padding:56px 20px calc(110px + var(--safe-b));border-top:1px solid var(--line)}
+footer .flogo{height:28px;width:auto;margin-bottom:16px}
+footer p.tag{color:var(--muted);font-size:14px;max-width:32ch;margin-bottom:24px}
+.fnav{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin:28px 0;padding:24px 0;border-block:1px solid var(--line)}
+.fnav a{font-weight:600;font-size:14.5px;color:#D2D7E0}
+.copy{color:#6B7383;font-size:12.5px}
+
+/* ---------- Floating dock ---------- */
+.dock{position:fixed;left:50%;bottom:calc(14px + var(--safe-b));transform:translate(-50%,140%);z-index:80;width:calc(100% - 28px);max-width:452px;
+  display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(17,22,33,.78);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 40px -12px rgba(0,0,0,.6);transition:transform .6s var(--ease)}
+.dock.show{transform:translate(-50%,0)}
+body.menu-open .dock{transform:translate(-50%,140%)}
+.dock .btn{height:46px;flex:1;font-size:14px}
+.dock .top{flex:none;width:46px;padding:0;border-radius:50%;background:rgba(255,255,255,.07)}
+.dock .top svg{width:18px;height:18px}
+
+/* Toast */
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translate(-50%,-150%);z-index:400;background:#fff;color:var(--ink);font-weight:600;font-size:14px;
+  padding:12px 18px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:transform .6s var(--ease);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+.toast i{width:8px;height:8px;border-radius:50%;background:#22C55E}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv,.rv-scale,.hero .fade{opacity:1;transform:none}
+  .hero h1 .ln span{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div><img src="assets/img/logo.png" alt=""><div class="bar"><i></i></div></div>
+</div>
+
+<!-- Header -->
+<header class="hdr" id="hdr">
+  <a href="#top" class="logo" aria-label="Neten Paatil – home"><img src="assets/img/logo.png" alt="Neten Paatil"></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <span class="lines"><span></span><span></span></span>
+  </button>
+</header>
+
+<!-- Menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Main">
+    <a href="#top"><small>01</small>Home</a>
+    <a href="#about-us"><small>02</small>About</a>
+    <a href="#journey"><small>03</small>Journey</a>
+    <a href="#our-companies"><small>04</small>Companies</a>
+    <a href="#contact"><small>05</small>Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <p>Write to the office</p>
+    <a class="mail" href="mailto:office@netenpaatil.in">office@netenpaatil.in</a>
+    <div class="socials" data-socials></div>
+  </div>
+</div>
+
+<main id="content">
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="assets/img/hero1.jpg" alt="Neten Paatil seated, looking to the side"></div>
+  <div class="hero-in">
+    <span class="eyebrow fade d1">Entrepreneur · Chakan, Pune</span>
+    <h1><span class="ln"><span>Neten</span></span><span class="ln"><span class="gold">Paatil</span></span></h1>
+    <p class="lead fade d2">Founder building a ₹150&nbsp;Cr+ group of ten companies across industrial supply, manufacturing, defence and real estate.</p>
+    <div class="cta-row fade d3">
+      <a href="#our-companies" class="btn btn-gold">Our Companies</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+    <div class="scroll-cue fade d4"><i></i>Scroll</div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="wrap">
+  <div class="stats rv">
+    <div class="stat"><b><span data-count="10">0</span><em>+</em></b><span>Companies founded &amp; led</span></div>
+    <div class="stat"><b><em>₹</em><span data-count="150">0</span><em>Cr+</em></b><span>Group turnover, FY 2025–26</span></div>
+    <div class="stat"><b><span data-count="5">0</span></b><span>Countries served by our customers</span></div>
+    <div class="stat"><b><span data-count="2019" data-from="2010">2010</span></b><span>First venture founded</span></div>
+  </div>
+</div>
+
+<!-- Quotes -->
+<section class="quotes" aria-label="Philosophy">
+  <div class="q-track" id="qtrack">
+    <div class="q-card active"><img src="assets/img/hero1.jpg" alt="Opportunities don't knock. They appear when you execute." loading="lazy"></div>
+    <div class="q-card"><img src="assets/img/hero2.jpg" alt="Work until your discipline becomes your identity." loading="lazy"></div>
+    <div class="q-card"><img src="assets/img/hero3.jpg" alt="Vision is the blueprint. Discipline is the foundation." loading="lazy"></div>
+  </div>
+  <div class="dots" id="qdots"></div>
+</section>
+
+<!-- About -->
+<section class="sec light" id="about-us" style="margin-top:88px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">About</span>
+      <h2>Meet<br>Nitin Patil</h2>
+    </div>
+    <div class="portrait rv-scale">
+      <img src="assets/img/portrait.jpg" alt="Portrait of Nitin Patil" loading="lazy">
+      <div class="tag"><div><b>Nitin Patil</b><small>Founder &amp; Group Leader</small></div><span class="pulse" aria-hidden="true"></span></div>
+    </div>
+    <div class="about-copy">
+      <p class="rv">Nitin Patil is a young entrepreneur from Chakan, Pune who started his first company at an early age and has since built and scaled a group of ventures across industries.</p>
+      <p class="rv">His approach is people-first. He sees his team as his greatest strength and runs his companies on trust, collaboration and shared growth.</p>
+      <p class="rv">Driven by innovation and long-term thinking, he continues to identify new opportunities and build businesses that last.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></span><div><b>Visionary leadership</b><span>Strategic planning with a clear long-term direction.</span></div></div>
+      <div class="pillar rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16.5 14.6c2.4.2 4 1.9 4.5 4.4"/></svg></span><div><b>People-centric</b><span>Teams built on trust, collaboration and growth.</span></div></div>
+      <div class="pillar rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 10 13l4 4 6-8"/><path d="M15 9h5v5"/></svg></span><div><b>Built to scale</b><span>Ten ventures, from machine components to real estate.</span></div></div>
+    </div>
+    <div class="btn-stack rv">
+      <a class="btn btn-dark full" href="https://drive.google.com/file/d/1zgvnUbchDm5_lLLJpN-B48w8X2CZl-sB/view?usp=sharing" target="_blank" rel="noopener">Read the Full Story
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="btn btn-line full" href="https://drive.google.com/file/d/1zgvnUbchDm5_lLLJpN-B48w8X2CZl-sB/view?usp=sharing" target="_blank" rel="noopener">Our Magazine</a>
+    </div>
+  </div>
+</section>
+
+<!-- Journey -->
+<section class="sec journey" id="journey">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">My Journey</span>
+      <h2>From one plant<br>to a group</h2>
+      <p>Our customers span five countries.</p>
+      <div class="markets"><span>India</span><span>USA</span><span>South Korea</span><span>Japan</span><span>China</span></div>
+    </div>
+    <div class="tl" id="tl">
+      <i class="prog" id="prog"></i>
+      <div class="tl-item rv"><div class="tl-yr">2019 – 20</div><div class="tl-card"><h3>Schrauben Technologies Pvt. Ltd.</h3><p>Founded in Chakan MIDC, supplying machine components.</p></div></div>
+      <div class="tl-item rv"><div class="tl-yr">2021</div><div class="tl-card"><h3>Staffline Industrial Solutions</h3><p>Entered housekeeping and manpower services for industry.</p></div></div>
+      <div class="tl-item rv"><div class="tl-yr">2022</div><div class="tl-card"><h3>Skykon Polymers</h3><p>Launched to supply plastic raw materials.</p></div></div>
+      <div class="tl-item rv"><div class="tl-yr">2023</div><div class="tl-card"><h3>Scaling Skykon</h3><p>Led Skykon Polymers as an established plastic raw material supplier.</p></div></div>
+      <div class="tl-item rv"><div class="tl-yr">2024</div><div class="tl-card"><h3>Four companies at 23</h3><p>Founded four companies and reached a turnover of ₹15 crore.</p></div></div>
+      <div class="tl-item rv"><div class="tl-yr">2025</div><div class="tl-card"><h3>Fastenright</h3><p>Expanded into precision fastening solutions.</p></div></div>
+      <div class="tl-item rv"><div class="tl-yr">2025 – 26</div><div class="tl-card hl"><h3>Group turnover crosses</h3><div class="big">₹150 Cr+</div>
+        <div class="chips"><span>Schrauben 3PL</span><span>Fastenright Technosystem</span><span>Sourcix Procurentia</span><span>Ventek Group</span><span>Agnivayu Defence</span><span>Caroline Spaces</span><span>We Smart Industries</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Companies -->
+<section class="sec light" id="our-companies">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Our Companies</span>
+      <h2>Ten companies,<br>one vision</h2>
+      <p>Tap a company to learn more.</p>
+    </div>
+    <div class="filters rv" id="filters" role="tablist" aria-label="Filter by sector"></div>
+    <div class="co-list" id="colist"></div>
+  </div>
+</section>
+
+<!-- Clients -->
+<section class="clients" aria-labelledby="clients-h">
+  <div class="sec-head rv">
+    <span class="eyebrow">Trusted by</span>
+    <h2 id="clients-h">Our clients</h2>
+  </div>
+  <div class="marquee" data-row="0"></div>
+  <div class="marquee rev" data-row="1"></div>
+</section>
+
+<!-- Contact -->
+<section class="sec contact" id="contact">
+  <div class="wrap" style="position:relative">
+    <div class="sec-head rv">
+      <span class="eyebrow">Contact</span>
+      <h2>Let’s build<br>something</h2>
+      <p>Partnerships, supply enquiries or media: we usually reply within two working days.</p>
+    </div>
+    <div class="info">
+      <a class="rv" href="mailto:office@netenpaatil.in">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <div><small>Email</small><b>office@netenpaatil.in</b></div>
+      </a>
+      <a class="rv" href="https://www.google.com/maps/search/?api=1&query=Kurali%2C%20Chakan%2C%20Pune%20Nashik%20Road%2C%20Pune%20410501" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <div><small>Address</small><b>Gat No. 675, near My Car Showroom, Pune–Nashik Road, Kurali, Chakan, Tal. Khed, Pune 410501, Maharashtra</b><em>Open in Maps →</em></div>
+      </a>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <h3>Send a message</h3>
+      <p>Opens in your email app, ready to send.</p>
+      <div class="field"><input id="f-name" name="name" placeholder=" " autocomplete="name" required><label for="f-name">Your name</label></div>
+      <div class="field"><input id="f-email" name="email" type="email" inputmode="email" placeholder=" " autocomplete="email" required><label for="f-email">Email address</label></div>
+      <div class="field"><textarea id="f-msg" name="message" placeholder=" " required></textarea><label for="f-msg">How can we help?</label></div>
+      <button class="btn btn-gold full" type="submit">Send message
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img class="flogo" src="assets/img/logo.png" alt="Neten Paatil">
+  <p class="tag">Building businesses that last, from Chakan to customers worldwide.</p>
+  <div class="socials" data-socials></div>
+  <nav class="fnav" aria-label="Footer">
+    <a href="#top">Home</a><a href="#about-us">About</a><a href="#journey">Journey</a><a href="#our-companies">Companies</a><a href="#contact">Contact</a>
+  </nav>
+  <p class="copy">© 2026 Neten Paatil. All rights reserved.</p>
+</footer>
+
+<div class="dock" id="dock">
+  <a href="#contact" class="btn btn-gold">Get in Touch</a>
+  <a href="#our-companies" class="btn btn-ghost">Companies</a>
+  <a href="#top" class="btn top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+</div>
+
+<div class="toast" id="toast" role="status"><i></i><span></span></div>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Loader */
+  const finish = () => { $('#loader').classList.add('done'); document.body.classList.add('ready'); };
+  window.addEventListener('load', () => setTimeout(finish, reduce ? 0 : 500));
+  setTimeout(finish, 2500);
+
+  /* Socials */
+  const SOC = [
+    ['Instagram','https://www.instagram.com/neten_paatil/','<path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.8a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17 6a1.1 1.1 0 1 0 0 2.2A1.1 1.1 0 0 0 17 6zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8.1 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zM19.8 18a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4A3.2 3.2 0 0 1 4.4 18c-.5-1.3-.4-4.3-.4-5.9s-.1-4.6.4-5.9A3.2 3.2 0 0 1 6.2 4.4c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.9s.1 4.6-.4 5.9z"/>'],
+    ['LinkedIn','https://www.linkedin.com/in/nitin-patil-242308169/','<path d="M6.9 21H2.6V8.9h4.3V21zM4.8 7.2A2.4 2.4 0 1 1 4.8 2.4a2.4 2.4 0 0 1 0 4.8zM21.4 21h-4.3v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v6H8.6V8.9h4.1v1.7h.1c.6-1.1 2-2.2 4-2.2 4.3 0 5.1 2.8 5.1 6.5V21z"/>'],
+    ['Facebook','https://www.facebook.com/nitin.patil.75248795','<path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.6c-4 0-4.9 3-4.9 4.9v2H6.8v4h2.3V22.4H14V12.5h3.3l.4-4H14z"/>']
+  ];
+  $$('[data-socials]').forEach(el => el.innerHTML = SOC.map(([n,u,p]) =>
+    `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></a>`).join(''));
+
+  /* Menu */
+  const burger = $('#burger'), menu = $('#menu');
+  const setMenu = open => {
+    document.body.classList.toggle('menu-open', open);
+    document.body.classList.toggle('lock', open);
+    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', !open);
+    $('#hdr').classList.remove('hide');
+  };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+
+  /* Header + dock on scroll */
+  const hdr = $('#hdr'), dock = $('#dock'); let lastY = 0;
+  const onScroll = () => {
+    const y = scrollY, heroH = innerHeight * .6;
+    hdr.classList.toggle('scrolled', y > 30);
+    if (!document.body.classList.contains('menu-open')) hdr.classList.toggle('hide', y > heroH && y > lastY + 4);
+    if (y < lastY - 4) hdr.classList.remove('hide');
+    const nearEnd = y + innerHeight > document.body.scrollHeight - 260;
+    dock.classList.toggle('show', y > heroH && !nearEnd);
+    lastY = y;
+    timeline();
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  /* Reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, sibs = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
+    el.style.transitionDelay = Math.min(sibs.indexOf(el), 4) * 70 + 'ms';
+    el.classList.add('in'); io.unobserve(el);
+  }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  const watch = () => $$('.rv:not(.in),.rv-scale:not(.in)').forEach(el => io.observe(el));
+
+  /* Counters */
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, from = +(el.dataset.from || 0), dur = reduce ? 1 : 1600, t0 = performance.now();
+    const step = t => { const p = Math.min((t - t0) / dur, 1), k = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(from + (to - from) * k); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  $$('[data-count]').forEach(el => cio.observe(el));
+
+  /* Quote carousel */
+  const track = $('#qtrack'), cards = $$('.q-card', track), dots = $('#qdots'); let qi = 0, qTimer;
+  dots.innerHTML = cards.map((_, i) => `<button aria-label="Show quote ${i + 1}"${i ? '' : ' class="on"'}></button>`).join('');
+  const goQ = i => track.scrollTo({ left: cards[i].offsetLeft - (track.clientWidth - cards[i].clientWidth) / 2, behavior: 'smooth' });
+  $$('button', dots).forEach((b, i) => b.addEventListener('click', () => { goQ(i); restart(); }));
+  const qio = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio > .6) {
+    qi = cards.indexOf(e.target);
+    cards.forEach((c, j) => c.classList.toggle('active', j === qi));
+    $$('button', dots).forEach((b, j) => b.classList.toggle('on', j === qi));
+  }}), { root: track, threshold: [.6] });
+  cards.forEach(c => qio.observe(c));
+  const restart = () => { clearInterval(qTimer); if (!reduce) qTimer = setInterval(() => goQ((qi + 1) % cards.length), 4500); };
+  track.addEventListener('touchstart', restart, { passive: true });
+  restart();
+
+  /* Timeline progress */
+  const tl = $('#tl'), prog = $('#prog'), items = $$('.tl-item', tl);
+  function timeline() {
+    const r = tl.getBoundingClientRect(), mark = innerHeight * .62;
+    const p = Math.max(0, Math.min(1, (mark - r.top) / (r.height - 12)));
+    prog.style.height = p * (r.height - 12) + 'px';
+    items.forEach(it => it.classList.toggle('lit', it.getBoundingClientRect().top + 10 < mark));
+  }
+
+  /* Companies */
+  const CO = [
+    { n:'Schrauben Technologies Pvt. Ltd.', s:'Industrial', l:'STPl.png', u:'https://schraubentechnologies.com/',
+      d:'Industrial distributor and service provider for the automotive, agriculture, construction, oil & gas, energy, hydraulics and home-appliance sectors, delivering custom solutions for each client.' },
+    { n:'Fastenright Technosystem Pvt. Ltd.', s:'Industrial', l:'fastenright.png', u:'https://fasten-right.com/',
+      d:'Manufacturer of high-precision fasteners, supplying customers across India.' },
+    { n:'Skykon Polymers Pvt. Ltd.', s:'Industrial', l:'Skykon-Logo.png',
+      d:'Supply chain for plastic and polymer parts serving the automotive industry, which began with 50–100 tons of raw material.' },
+    { n:'Staffline Industrial Solutions', s:'Services', l:'stafff.png',
+      d:'Accredited housekeeping, manpower, warehouse, gardening and placement services, run from its Pune office for OEMs from the USA, Germany, Italy and Korea.' },
+    { n:'Ventek Skills India', s:'Services', l:'Ventek-.png', w:1, u:'https://ventek.in/',
+      d:'Skill development and industrial training in robotics, automation, manufacturing and engineering.' },
+    { n:'Sourcix Procurentia India Pvt. Ltd.', s:'Supply Chain', l:'Sourcix.png', w:1,
+      d:'Procurement and sourcing, vendor development and supply-chain optimisation for industrial clients.' },
+    { n:'Wesmart Industries', s:'Supply Chain', l:'Wesmart.png', w:1,
+      d:'Trading company supplying industrial and commercial products.' },
+    { n:'Mahalaxmi Group of Companies', s:'Supply Chain', l:'mhaaa.png',
+      d:'Logistics and courier operations within the group.' },
+    { n:'Agnivaayu Defence Solutions Pvt. Ltd.', s:'Defence', l:'Agnivaayu.png', w:1,
+      d:'Defence solutions and technology.' },
+    { n:'Caroline Spaces India', s:'Real Estate', l:'caroline.png', w:1,
+      d:'Plotting and land development, established in 2025 and built on transparency and trust.' }
+  ];
+  const sectors = ['All', ...new Set(CO.map(c => c.s))];
+  const ext = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  $('#filters').innerHTML = sectors.map((s, i) =>
+    `<button role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-s="${s}">${s}<span>${s === 'All' ? CO.length : CO.filter(c => c.s === s).length}</span></button>`).join('');
+  $('#colist').innerHTML = CO.map((c, i) => `
+    <article class="co rv" data-s="${c.s}">
+      <button class="co-top" aria-expanded="false" aria-controls="co-${i}">
+        <span class="co-logo${c.w ? ' wide' : ''}"><img src="assets/logos/${c.l}" alt="" loading="lazy"></span>
+        <span class="co-meta"><small>${c.s}</small><h3>${c.n}</h3></span>
+        <span class="co-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+      </button>
+      <div class="co-body" id="co-${i}"><div><div class="inner">${c.d}${c.u ? `<br><a href="${c.u}" target="_blank" rel="noopener">Visit website ${ext}</a>` : ''}</div></div></div>
+    </article>`).join('');
+  $$('.co').forEach(co => $('.co-top', co).addEventListener('click', e => {
+    const open = !co.classList.contains('open');
+    $$('.co.open').forEach(o => { o.classList.remove('open'); $('.co-top', o).setAttribute('aria-expanded', false); });
+    co.classList.toggle('open', open); e.currentTarget.setAttribute('aria-expanded', open);
+  }));
+  $$('#filters button').forEach(b => b.addEventListener('click', () => {
+    $$('#filters button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+    b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    let k = 0;
+    $$('.co').forEach(co => {
+      const show = b.dataset.s === 'All' || co.dataset.s === b.dataset.s;
+      co.classList.toggle('out', !show); co.classList.remove('pop', 'open');
+      if (show) { co.classList.add('in'); void co.offsetWidth; co.style.animationDelay = (k++ * 60) + 'ms'; co.classList.add('pop'); }
+    });
+  }));
+
+  /* Clients marquee */
+  const CL = ['1-3','13','12','11-1','10-1','9-1','8-1','7-1','6-1','5-1','4','3-1','2-1'];
+  const rows = [CL.slice(0, 7), CL.slice(7)];
+  $$('.marquee').forEach(m => {
+    const set = rows[m.dataset.row].map(f => `<div><img src="assets/clients/${f}.png" alt="Client logo" loading="lazy"></div>`).join('');
+    m.innerHTML = `<div class="m-track">${set}</div><div class="m-track" aria-hidden="true">${set}</div>`;
+  });
+
+  /* Form → mail app */
+  const toast = msg => { const t = $('#toast'); $('span', t).textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3200); };
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, fields = $$('input,textarea', f); let ok = true;
+    fields.forEach(x => { const bad = !x.value.trim() || (x.type === 'email' && !/^\S+@\S+\.\S+$/.test(x.value));
+      x.parentElement.classList.toggle('err', bad); if (bad) ok = false; });
+    if (!ok) { toast('Please fill in all fields'); return; }
+    const body = `${f.message.value}\n\n— ${f.name.value}\n${f.email.value}`;
+    location.href = `mailto:office@netenpaatil.in?subject=${encodeURIComponent('Enquiry from ' + f.name.value)}&body=${encodeURIComponent(body)}`;
+    toast('Opening your email app…'); f.reset();
+  });
+  $$('#form input, #form textarea').forEach(x => x.addEventListener('input', () => x.parentElement.classList.remove('err')));
+
+  watch(); onScroll();
+})();
+</script>
+</body>
+</html>

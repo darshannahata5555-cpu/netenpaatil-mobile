@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3EFE8">
+<title>Neten Paatil</title>
+<meta name="description" content="Neten Paatil: Pune-based entrepreneur and founder of a group of ten companies in industrial supply, manufacturing, defence, skills and real estate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3EFE8; --bg-2:#EBE6DC; --paper:#FBF9F5;
+  --ink:#171614; --ink-2:#3A3732; --mute:#7C766C; --rule:#D6CFC2;
+  --dark:#151412; --d-text:#ECE7DE; --d-mute:#8F897F; --d-rule:#34312C;
+  --accent:#2F4A3A; --accent-l:#A9BFA6;
+  --serif:"Newsreader",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --g:22px; --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:#E4DED3;scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg);
+  max-width:480px;margin:0 auto;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+figure{margin:0}
+.wrap{padding:0 var(--g)}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.skip{position:fixed;top:-60px;left:12px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 14px}
+.skip:focus{top:12px}
+
+/* type */
+.label{display:flex;gap:14px;align-items:baseline;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.label span{color:var(--ink);font-variant-numeric:tabular-nums}
+.dark .label{color:var(--d-mute)}.dark .label span{color:var(--d-text)}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.018em}
+h2{font-size:40px;line-height:1.06;margin-top:18px}
+h2 em,h1 em{font-style:italic}
+.lede{font-family:var(--serif);font-weight:300;font-size:25px;line-height:1.32;letter-spacing:-.01em}
+.link{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;letter-spacing:.02em;padding:6px 0;position:relative}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform-origin:right;transition:transform .6s var(--ease-io)}
+.link:active::after{transform:scaleX(.3)}
+.link svg{width:15px;height:15px;transition:transform .5s var(--ease)}
+.link:active svg{transform:translateX(4px)}
+.btn{display:flex;align-items:center;justify-content:space-between;width:100%;height:56px;padding:0 20px;background:var(--ink);color:var(--bg);
+  font-size:14px;font-weight:500;letter-spacing:.04em;transition:transform .3s var(--ease)}
+.btn:active{transform:scale(.985)}
+.btn svg{width:16px;height:16px}
+.dark .btn{background:var(--d-text);color:var(--dark)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rule{display:block;height:1px;background:var(--rule);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease-io)}
+.rule.in{transform:none}
+.dark .rule{background:var(--d-rule)}
+.frame{overflow:hidden;position:relative}
+.frame img{width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.14);transition:clip-path 1.5s var(--ease-io),transform 2.2s var(--ease)}
+.frame.in img{clip-path:inset(0 0 0 0);transform:scale(1)}
+
+/* ---------- Header ---------- */
+.hdr{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:60;height:calc(64px + env(safe-area-inset-top));
+  padding:0 var(--g);padding-top:env(safe-area-inset-top);display:flex;align-items:center;justify-content:space-between;
+  transition:transform .6s var(--ease),background .4s,border-color .4s,color .4s;border-bottom:1px solid transparent}
+.hdr.solid{background:var(--bg);border-color:var(--rule)}
+.hdr.hide{transform:translate(-50%,-110%)}
+.hdr .logo img{height:24px;width:auto;filter:brightness(0);transition:filter .4s}
+.mbtn{display:flex;align-items:center;gap:12px;height:44px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.mbtn i{display:block;width:22px;height:7px;position:relative}
+.mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .5s var(--ease-io)}
+.mbtn i::before{top:0}.mbtn i::after{bottom:0}
+body.menu-open .mbtn i::before{transform:translateY(3px) rotate(30deg)}
+body.menu-open .mbtn i::after{transform:translateY(-3px) rotate(-30deg)}
+body.menu-open .hdr{background:transparent;border-color:transparent;color:var(--d-text)}
+body.menu-open .hdr .logo img{filter:none}
+
+/* ---------- Menu ---------- */
+.menu{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:55;background:var(--dark);color:var(--d-text);
+  clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease-io);display:flex;flex-direction:column;padding:120px var(--g) calc(30px + var(--safe-b))}
+body.menu-open .menu{clip-path:inset(0 0 0 0)}
+.menu nav{border-top:1px solid var(--d-rule)}
+.menu nav a{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--d-rule);
+  font-family:var(--serif);font-weight:300;font-size:38px;line-height:1.1;letter-spacing:-.015em;
+  opacity:0;transform:translateY(16px);transition:opacity .5s,transform .8s var(--ease)}
+.menu nav a small{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--d-mute)}
+body.menu-open .menu nav a{opacity:1;transform:none}
+body.menu-open .menu nav a:nth-child(1){transition-delay:.35s}
+body.menu-open .menu nav a:nth-child(2){transition-delay:.4s}
+body.menu-open .menu nav a:nth-child(3){transition-delay:.45s}
+body.menu-open .menu nav a:nth-child(4){transition-delay:.5s}
+body.menu-open .menu nav a:nth-child(5){transition-delay:.55s}
+.menu-foot{margin-top:auto;display:grid;gap:16px;opacity:0;transition:opacity .6s .6s}
+body.menu-open .menu-foot{opacity:1}
+.menu-foot a.mail{font-family:var(--serif);font-size:22px;font-weight:300}
+.soc{display:flex;gap:22px;font-size:13px;font-weight:500;letter-spacing:.04em}
+.soc a{position:relative;padding:4px 0}
+.soc a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;opacity:.35}
+
+/* ---------- Hero ---------- */
+.hero{padding-top:calc(108px + env(safe-area-inset-top))}
+.hero .label,.hero .sub{opacity:0;transform:translateY(10px)}
+.hero h1{font-size:clamp(76px,23vw,104px);line-height:.92;margin:22px 0 24px;letter-spacing:-.035em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.07em}
+.hero h1 .ln>span{display:block;transform:translateY(110%)}
+.hero h1 .ln:nth-child(2){padding-left:.62em}
+.hero .sub{color:var(--ink-2);max-width:31ch}
+.ready .hero .label,.ready .hero .sub{opacity:1;transform:none;transition:opacity 1.2s var(--ease) .5s,transform 1.2s var(--ease) .5s}
+.ready .hero .sub{transition-delay:.75s}
+.ready .hero h1 .ln>span{transform:none;transition:transform 1.4s var(--ease) .1s}
+.ready .hero h1 .ln:nth-child(2)>span{transition-delay:.22s}
+.hero-img{margin-top:44px}
+.hero-img .frame{aspect-ratio:4/5;margin:0 var(--g)}
+.hero-img .frame img{object-position:94% 50%}
+.hero-cap{display:flex;justify-content:space-between;padding:14px var(--g) 0;font-size:12px;color:var(--mute);letter-spacing:.02em}
+
+/* ---------- Intro / figures ---------- */
+.intro{padding:84px var(--g) 8px}
+.figs{margin-top:44px}
+.fig{display:flex;justify-content:space-between;align-items:flex-end;padding:18px 0 16px}
+.fig b{font-family:var(--serif);font-weight:300;font-size:56px;line-height:1;letter-spacing:-.03em}
+.fig b small{font-size:.5em;letter-spacing:0;margin:0 2px}
+.fig>span{font-size:12.5px;color:var(--mute);text-align:right;line-height:1.45;max-width:15ch;padding-bottom:6px}
+
+/* ---------- About ---------- */
+.sec{padding:96px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:18px;margin-top:40px;align-items:end}
+.about-grid .cap{font-size:12px;color:var(--mute);line-height:1.5;padding-bottom:4px}
+.about-grid .cap b{display:block;color:var(--ink);font-weight:500;font-size:13px}
+.about-grid .frame{aspect-ratio:4/5}
+.about-grid .frame img{object-position:50% 35%;transform:scale(1.3)}
+.about-grid .frame.in img{transform:scale(1.12)}
+.about-text{margin-top:40px;display:grid;gap:18px;color:var(--ink-2)}
+.about-text p:first-child{color:var(--ink)}
+.links{display:flex;gap:28px;margin-top:30px}
+
+/* ---------- Principles gallery ---------- */
+.gallery{padding:8px 0 96px}
+.g-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 var(--g) 22px}
+.g-count{font-size:12px;letter-spacing:.1em;color:var(--mute);font-variant-numeric:tabular-nums}
+.g-count b{color:var(--ink);font-weight:500}
+.g-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--g);scroll-padding:0 var(--g);scrollbar-width:none}
+.g-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 84%;scroll-snap-align:start}
+.slide:last-child{margin-right:var(--g)}
+.slide .ph{aspect-ratio:4/5;overflow:hidden;background:var(--bg-2)}
+.slide .ph img{width:100%;height:100%;object-fit:cover}
+.slide blockquote{font-family:var(--serif);font-weight:300;font-style:italic;font-size:23px;line-height:1.25;letter-spacing:-.01em;margin-top:18px;padding-right:12px}
+.g-bar{margin:28px var(--g) 0;height:1px;background:var(--rule);position:relative;overflow:hidden}
+.g-bar i{position:absolute;left:0;top:0;bottom:0;width:33.34%;background:var(--ink);transition:transform .4s var(--ease)}
+
+/* ---------- Milestones ---------- */
+.dark{background:var(--dark);color:var(--d-text)}
+.markets{margin-top:22px;color:var(--d-mute);font-size:14.5px}
+.markets b{color:var(--d-text);font-weight:500}
+.ms{margin-top:48px}
+.ms-item{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:22px 0 24px;position:relative}
+.ms-item>.rule{position:absolute;left:0;right:0;top:0}
+.ms-item .yr{font-family:var(--serif);font-weight:300;font-size:26px;line-height:1.1;letter-spacing:-.01em;color:#5A554D;transition:color 1s}
+.ms-item.lit .yr{color:var(--d-text)}
+.ms-item h3{font-size:16px;font-weight:500;line-height:1.35}
+.ms-item p{color:var(--d-mute);font-size:14.5px;margin-top:6px;line-height:1.55}
+.ms-item.final .note{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-l);margin:2px 0 10px}
+.ms-item.final h3{font-family:var(--serif);font-weight:300;font-size:48px;letter-spacing:-.03em;line-height:1}
+.ms-item.final ul{list-style:none;margin-top:18px;display:grid;gap:3px;color:var(--d-mute);font-size:14px}
+
+/* ---------- Group ---------- */
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin:36px calc(-1 * var(--g)) 0;padding:0 var(--g);border-bottom:1px solid var(--rule)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:12px 0;font-size:13px;font-weight:500;color:var(--mute);position:relative;transition:color .3s}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-io)}
+.tabs button.on{color:var(--ink)}
+.tabs button.on::after{transform:none}
+.tabs sup{font-size:9px;margin-left:3px;color:var(--mute)}
+.co{border-bottom:1px solid var(--rule)}
+.co.out{display:none}
+.co.pop{animation:pop .7s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.co-top{display:grid;grid-template-columns:30px 1fr 16px;gap:10px;align-items:start;width:100%;padding:20px 0}
+.co-top .n{font-size:11px;color:var(--mute);letter-spacing:.08em;padding-top:6px;font-variant-numeric:tabular-nums}
+.co-top h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;letter-spacing:-.01em}
+.co-top small{display:block;font-size:12px;color:var(--mute);margin-top:4px;letter-spacing:.02em}
+.co-top .pm{width:14px;height:14px;position:relative;margin-top:8px}
+.co-top .pm::before,.co-top .pm::after{content:"";position:absolute;background:var(--ink);left:0;right:0;top:50%;height:1px;transition:transform .5s var(--ease-io)}
+.co-top .pm::after{transform:rotate(90deg)}
+.co.open .pm::after{transform:rotate(0)}
+.co-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease-io)}
+.co.open .co-body{grid-template-rows:1fr}
+.co-body>div{overflow:hidden}
+.co-body .inner{padding:0 0 26px 40px}
+.co-logo{height:88px;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center;padding:14px 24px;margin-bottom:16px;overflow:hidden}
+.co-logo img{width:auto;height:auto;max-height:52px;max-width:78%}
+.co-body p{font-size:14.5px;color:var(--ink-2)}
+.co-body .link{margin-top:12px}
+
+/* ---------- Clients ---------- */
+.clients{background:var(--bg-2)}
+.cl-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.cl-grid>div{aspect-ratio:1.2;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;place-items:center;padding:8px}
+.cl-grid img{width:100%;height:100%;object-fit:contain;filter:grayscale(1);opacity:.7;mix-blend-mode:multiply;transition:filter .8s,opacity .8s}
+.cl-grid img.on{filter:none;opacity:1}
+.cl-grid .more{grid-column:span 2;aspect-ratio:auto;font-size:12px;color:var(--mute);letter-spacing:.03em;place-items:center start;padding:0 16px}
+
+/* ---------- Contact ---------- */
+.mail-big{display:inline-block;font-family:var(--serif);font-weight:300;font-size:30px;letter-spacing:-.015em;margin-top:30px;position:relative;padding-bottom:4px}
+.mail-big::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.4}
+.addr{margin-top:44px;display:grid;grid-template-columns:96px 1fr;gap:12px;padding-top:20px;font-size:14.5px;position:relative}
+.addr>.rule{position:absolute;left:0;right:0;top:0}
+.addr dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:3px;color:var(--d-mute)}
+.addr dd{color:var(--d-text)}
+.addr dd .link{margin-top:10px}
+form{margin-top:64px}
+.field{position:relative;border-bottom:1px solid var(--d-rule);transition:border-color .4s}
+.field:focus-within{border-color:var(--d-text)}
+.field.err{border-color:#C9786A}
+.field input,.field textarea{width:100%;background:none;border:0;color:var(--d-text);font:inherit;font-size:17px;padding:30px 0 12px;outline:none;-webkit-appearance:none;border-radius:0}
+.field textarea{min-height:110px;resize:none;display:block}
+.field label{position:absolute;left:0;top:30px;color:var(--d-mute);font-size:17px;pointer-events:none;transform-origin:left top;transition:transform .5s var(--ease)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{transform:translateY(-22px) scale(.7)}
+form .btn{margin-top:36px}
+.fnote{margin-top:14px;font-size:12px;color:var(--d-mute)}
+
+/* ---------- Footer ---------- */
+footer{background:var(--dark);color:var(--d-text);padding:0 var(--g) calc(36px + var(--safe-b))}
+footer .top{border-top:1px solid var(--d-rule);padding-top:44px}
+footer .flogo{height:28px;width:auto}
+.fnav{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:36px 0;font-size:14px}
+.fnav a{color:var(--d-mute)}
+.copy{display:flex;justify-content:space-between;margin-top:44px;padding-top:18px;border-top:1px solid var(--d-rule);font-size:11.5px;color:var(--d-mute);letter-spacing:.02em}
+.copy a{color:var(--d-text)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translate(-50%,180%);z-index:90;background:var(--ink);color:var(--bg);
+  font-size:13.5px;padding:14px 20px;transition:transform .6s var(--ease);white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .rv,.hero .label,.hero .sub{opacity:1;transform:none}
+  .hero h1 .ln>span{transform:none}
+  .frame img{clip-path:none;transform:none}.rule{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <a href="#top" class="logo" aria-label="Neten Paatil, home"><img src="assets/img/logo.png" alt="Neten Paatil"></a>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><span id="mlabel">Menu</span><i aria-hidden="true"></i></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Main">
+    <a href="#top">Home <small>01</small></a>
+    <a href="#about">About <small>02</small></a>
+    <a href="#milestones">Milestones <small>03</small></a>
+    <a href="#group">The Group <small>04</small></a>
+    <a href="#contact">Contact <small>05</small></a>
+  </nav>
+  <div class="menu-foot">
+    <p class="label">Office</p>
+    <a class="mail" href="mailto:office@netenpaatil.in">office@netenpaatil.in</a>
+    <div class="soc" data-soc></div>
+  </div>
+</div>
+
+<main id="content">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="label">Entrepreneur <span>—</span> Pune, India</p>
+    <h1><span class="ln"><span>Neten</span></span><span class="ln"><span><em>Paatil</em></span></span></h1>
+    <p class="sub">Founder of a group of ten companies in industrial supply, manufacturing, defence, skills and real estate.</p>
+  </div>
+  <div class="hero-img">
+    <div class="frame" data-frame><img src="assets/img/hero1.jpg" alt="Neten Paatil, seated"></div>
+    <div class="hero-cap"><span>Chakan, Maharashtra</span><span>Est. 2019</span></div>
+  </div>
+</section>
+
+<section class="intro">
+  <p class="lede rv">Since founding his first company in Chakan MIDC in 2019, Nitin Patil has built a group that now serves customers in India, the USA, South Korea, Japan and China.</p>
+  <div class="figs">
+    <i class="rule"></i>
+    <div class="fig rv"><b data-count="10">0</b><span>Companies founded and led</span></div>
+    <i class="rule"></i>
+    <div class="fig rv"><b><small>₹</small><span data-count="150">0</span><small>Cr+</small></b><span>Group turnover, FY 2025–26</span></div>
+    <i class="rule"></i>
+    <div class="fig rv"><b data-count="5">0</b><span>Countries our customers are in</span></div>
+    <i class="rule"></i>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <p class="label rv"><span>01</span>About</p>
+    <h2 class="rv">Building companies<br>around <em>people</em>.</h2>
+    <div class="about-grid">
+      <p class="cap rv"><b>Nitin Patil</b>Founder and<br>Group Leader</p>
+      <div class="frame" data-frame><img src="assets/img/portrait.jpg" alt="Portrait of Nitin Patil" loading="lazy"></div>
+    </div>
+    <div class="about-text">
+      <p class="rv">Nitin Patil started his first company at a young age and has since built and scaled a group of ventures across industries, from machine components to real estate.</p>
+      <p class="rv">He considers his team the group’s greatest strength, and runs each company on trust, collaboration and shared growth.</p>
+      <p class="rv">He continues to look for new opportunities and to build businesses meant to last.</p>
+    </div>
+    <div class="links rv">
+      <a class="link" href="https://drive.google.com/file/d/1zgvnUbchDm5_lLLJpN-B48w8X2CZl-sB/view?usp=sharing" target="_blank" rel="noopener">Read the full story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="link" href="https://drive.google.com/file/d/1zgvnUbchDm5_lLLJpN-B48w8X2CZl-sB/view?usp=sharing" target="_blank" rel="noopener">Magazine</a>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" aria-label="Principles">
+  <div class="g-head"><p class="label">Principles</p><p class="g-count"><b id="gnow">01</b> / 03</p></div>
+  <div class="g-track" id="gtrack">
+    <figure class="slide"><div class="ph"><img src="assets/img/hero2.jpg" alt="Nitin Patil at a desk" loading="lazy" style="object-position:86% 50%"></div>
+      <blockquote>“Work until your discipline becomes your identity.”</blockquote></figure>
+    <figure class="slide"><div class="ph"><img src="assets/img/hero3.jpg" alt="Nitin Patil standing beside a car" loading="lazy" style="object-position:4% 50%"></div>
+      <blockquote>“Vision is the blueprint. Discipline is the foundation.”</blockquote></figure>
+    <figure class="slide"><div class="ph"><img src="assets/img/hero1.jpg" alt="Nitin Patil, seated" loading="lazy" style="object-position:94% 50%"></div>
+      <blockquote>“Opportunities don’t knock. They appear when you execute.”</blockquote></figure>
+  </div>
+  <div class="g-bar"><i id="gbar"></i></div>
+</section>
+
+<section class="sec dark" id="milestones">
+  <div class="wrap">
+    <p class="label rv"><span>02</span>Milestones</p>
+    <h2 class="rv">From one company<br>to a <em>group</em>.</h2>
+    <p class="markets rv">Customers in <b>India</b>, <b>USA</b>, <b>South Korea</b>, <b>Japan</b> and <b>China</b>.</p>
+    <div class="ms">
+      <div class="ms-item"><i class="rule"></i><span class="yr">2019</span><div class="rv"><h3>Schrauben Technologies Pvt. Ltd.</h3><p>Founded in Chakan MIDC, supplying machine components.</p></div></div>
+      <div class="ms-item"><i class="rule"></i><span class="yr">2021</span><div class="rv"><h3>Staffline Industrial Solutions</h3><p>Housekeeping and manpower services for industry.</p></div></div>
+      <div class="ms-item"><i class="rule"></i><span class="yr">2022</span><div class="rv"><h3>Skykon Polymers</h3><p>Supply of plastic raw materials.</p></div></div>
+      <div class="ms-item"><i class="rule"></i><span class="yr">2023</span><div class="rv"><h3>Skykon scales up</h3><p>Established as a plastic raw material supplier.</p></div></div>
+      <div class="ms-item"><i class="rule"></i><span class="yr">2024</span><div class="rv"><h3>Four companies at 23</h3><p>Four companies founded in one year, with a combined turnover of ₹15 crore.</p></div></div>
+      <div class="ms-item"><i class="rule"></i><span class="yr">2025</span><div class="rv"><h3>Fastenright</h3><p>Entry into precision fastening.</p></div></div>
+      <div class="ms-item final"><i class="rule"></i><span class="yr">2025–26</span><div class="rv"><p class="note">Group turnover</p><h3>₹150 Cr+</h3>
+        <ul><li>Schrauben 3PL</li><li>Fastenright Technosystem</li><li>Sourcix Procurentia India</li><li>Ventek Group</li><li>Agnivaayu Defence</li><li>Caroline Spaces India</li><li>We Smart Industries</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="group">
+  <div class="wrap">
+    <p class="label rv"><span>03</span>The Group</p>
+    <h2 class="rv">Ten companies,<br>one <em>direction</em>.</h2>
+    <div class="tabs rv" id="tabs" role="tablist" aria-label="Filter by sector"></div>
+    <div id="colist"></div>
+  </div>
+</section>
+
+<section class="sec clients" aria-labelledby="cl-h">
+  <div class="wrap">
+    <p class="label rv"><span>04</span>Clients</p>
+    <h2 class="rv" id="cl-h">Selected <em>clients</em>.</h2>
+    <div class="cl-grid" id="clgrid"></div>
+  </div>
+</section>
+
+<section class="sec dark" id="contact">
+  <div class="wrap">
+    <p class="label rv"><span>05</span>Contact</p>
+    <h2 class="rv">Write to<br>the <em>office</em>.</h2>
+    <a class="mail-big rv" href="mailto:office@netenpaatil.in">office@netenpaatil.in</a>
+    <dl class="addr rv">
+      <i class="rule"></i>
+      <dt>Address</dt>
+      <dd>Gat No. 675, near My Car Showroom, Pune–Nashik Road, Kurali, Chakan, Tal. Khed, Pune 410501, Maharashtra
+        <br><a class="link" href="https://www.google.com/maps/search/?api=1&query=Kurali%2C%20Chakan%2C%20Pune%20Nashik%20Road%2C%20Pune%20410501" target="_blank" rel="noopener">Open in Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></dd>
+    </dl>
+    <form id="form" class="rv" novalidate>
+      <p class="label">Enquiry</p>
+      <div class="field"><input id="f-name" name="name" placeholder=" " autocomplete="name" required><label for="f-name">Name</label></div>
+      <div class="field"><input id="f-email" name="email" type="email" inputmode="email" placeholder=" " autocomplete="email" required><label for="f-email">Email</label></div>
+      <div class="field"><textarea id="f-msg" name="message" placeholder=" " required></textarea><label for="f-msg">Message</label></div>
+      <button class="btn" type="submit"><span>Send enquiry</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="fnote">Opens your email app with the message ready to send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="top">
+    <img class="flogo" src="assets/img/logo.png" alt="Neten Paatil">
+    <nav class="fnav" aria-label="Footer">
+      <a href="#about">About</a><a href="#milestones">Milestones</a><a href="#group">The Group</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="soc" data-soc></div>
+    <div class="copy"><span>© 2026 Neten Paatil</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Entrance waits for fonts so the headline doesn't jump */
+  const go = () => document.body.classList.add('ready');
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(go));
+  setTimeout(go, 1500);
+
+  const SOC = [['Instagram','https://www.instagram.com/neten_paatil/'],['LinkedIn','https://www.linkedin.com/in/nitin-patil-242308169/'],['Facebook','https://www.facebook.com/nitin.patil.75248795']];
+  $$('[data-soc]').forEach(el => el.innerHTML = SOC.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(''));
+
+  /* Menu */
+  const mbtn = $('#mbtn'), menu = $('#menu'), hdr = $('#hdr');
+  const setMenu = open => {
+    document.body.classList.toggle('menu-open', open); document.body.classList.toggle('lock', open);
+    mbtn.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open);
+    $('#mlabel').textContent = open ? 'Close' : 'Menu'; hdr.classList.remove('hide');
+  };
+  mbtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+
+  /* Header: solid after scroll, hides on scroll down, returns on scroll up */
+  let lastY = 0;
+  const msItems = $$('.ms-item');
+  const onScroll = () => {
+    const y = scrollY;
+    hdr.classList.toggle('solid', y > 40);
+    if (!document.body.classList.contains('menu-open')) {
+      if (y > 400 && y > lastY + 6) hdr.classList.add('hide');
+      else if (y < lastY - 6 || y < 400) hdr.classList.remove('hide');
+    }
+    lastY = y;
+    const mark = innerHeight * .6;
+    msItems.forEach(it => it.classList.toggle('lit', it.getBoundingClientRect().top < mark));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  /* Reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+
+  /* Counters */
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, dur = reduce ? 1 : 1800, t0 = performance.now();
+    const step = t => { const p = Math.min((t - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .8 });
+  $$('[data-count]').forEach(el => cio.observe(el));
+
+  /* Gallery progress */
+  const tr = $('#gtrack'), n = $$('.slide', tr).length;
+  tr.addEventListener('scroll', () => {
+    const max = tr.scrollWidth - tr.clientWidth, p = max ? tr.scrollLeft / max : 0;
+    $('#gbar').style.transform = `translateX(${p * (n - 1) * 100}%)`;
+    $('#gnow').textContent = String(Math.round(p * (n - 1)) + 1).padStart(2, '0');
+  }, { passive: true });
+
+  /* The Group */
+  const CO = [
+    { n:'Schrauben Technologies Pvt. Ltd.', s:'Industrial', t:'Industrial distribution', l:'STPl.png', u:'https://schraubentechnologies.com/',
+      d:'Industrial distributor and service provider for the automotive, agriculture, construction, oil and gas, energy, hydraulics and home-appliance sectors, with solutions tailored to each client.' },
+    { n:'Fastenright Technosystem Pvt. Ltd.', s:'Industrial', t:'Precision fasteners', l:'fastenright.png', u:'https://fasten-right.com/',
+      d:'Manufacturer of high-precision fasteners for customers across India.' },
+    { n:'Skykon Polymers Pvt. Ltd.', s:'Industrial', t:'Polymers', l:'Skykon-Logo.png',
+      d:'Supply chain for plastic and polymer parts serving the automotive industry, which began with 50–100 tons of raw material.' },
+    { n:'Staffline Industrial Solutions', s:'Services', t:'Manpower and facility services', l:'stafff.png',
+      d:'Accredited housekeeping, manpower, warehouse, gardening and placement services, run from its Pune office for OEMs from the USA, Germany, Italy and Korea.' },
+    { n:'Ventek Skills India', s:'Services', t:'Skills and training', l:'Ventek-.png', w:1, u:'https://ventek.in/',
+      d:'Skill development and industrial training in robotics, automation, manufacturing and engineering.' },
+    { n:'Sourcix Procurentia India Pvt. Ltd.', s:'Supply Chain', t:'Procurement', l:'Sourcix.png', w:1,
+      d:'Procurement and sourcing, vendor development and supply-chain optimisation.' },
+    { n:'Wesmart Industries', s:'Supply Chain', t:'Trading', l:'Wesmart.png', w:1,
+      d:'Trading company supplying industrial and commercial products.' },
+    { n:'Mahalaxmi Group of Companies', s:'Supply Chain', t:'Logistics', l:'mhaaa.png',
+      d:'Logistics and courier operations within the group.' },
+    { n:'Agnivaayu Defence Solutions Pvt. Ltd.', s:'Defence', t:'Defence technology', l:'Agnivaayu.png', w:1,
+      d:'Defence solutions and technology.' },
+    { n:'Caroline Spaces India', s:'Real Estate', t:'Land development', l:'caroline.png', w:1,
+      d:'Plotting and land development, established in 2025 on a commitment to transparency and trust.' }
+  ];
+  const sectors = ['All', ...new Set(CO.map(c => c.s))];
+  $('#tabs').innerHTML = sectors.map((s, i) => `<button role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-s="${s}">${s}<sup>${s === 'All' ? CO.length : CO.filter(c => c.s === s).length}</sup></button>`).join('');
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  $('#colist').innerHTML = CO.map((c, i) => `
+    <article class="co rv" data-s="${c.s}">
+      <button class="co-top" aria-expanded="false" aria-controls="co-${i}">
+        <span class="n">${String(i + 1).padStart(2, '0')}</span>
+        <span><h3>${c.n}</h3><small>${c.t}</small></span>
+        <span class="pm" aria-hidden="true"></span>
+      </button>
+      <div class="co-body" id="co-${i}"><div><div class="inner">
+        <div class="co-logo${c.w ? ' wide' : ''}"><img src="assets/logos/${c.l}" alt="${c.n} logo" loading="lazy"></div>
+        <p>${c.d}</p>${c.u ? `<a class="link" href="${c.u}" target="_blank" rel="noopener">Visit website ${arrow}</a>` : ''}
+      </div></div></div>
+    </article>`).join('');
+  $$('.co').forEach(co => $('.co-top', co).addEventListener('click', e => {
+    const open = !co.classList.contains('open');
+    $$('.co.open').forEach(o => { o.classList.remove('open'); $('.co-top', o).setAttribute('aria-expanded', false); });
+    co.classList.toggle('open', open); e.currentTarget.setAttribute('aria-expanded', open);
+  }));
+  $$('#tabs button').forEach(b => b.addEventListener('click', () => {
+    $$('#tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+    b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    let k = 0;
+    $$('.co').forEach(co => {
+      const show = b.dataset.s === 'All' || co.dataset.s === b.dataset.s;
+      co.classList.toggle('out', !show); co.classList.remove('pop', 'open');
+      if (show) { co.classList.add('in'); void co.offsetWidth; co.style.animationDelay = (k++ * 70) + 'ms'; co.classList.add('pop'); }
+    });
+  }));
+
+  /* Clients: greyscale grid; each logo takes its colour as it crosses the middle of the screen */
+  const CL = ['1-3','13','12','11-1','10-1','9-1','8-1','7-1','6-1','5-1','4','3-1','2-1'];
+  $('#clgrid').innerHTML = CL.map(f => `<div><img src="assets/clients/${f}.png" alt="Client logo" loading="lazy"></div>`).join('') + '<div class="more">And partners across five countries</div>';
+  const lio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' });
+  $$('#clgrid img').forEach(i => lio.observe(i));
+
+  /* Form → email app */
+  const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); };
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target; let ok = true;
+    $$('input,textarea', f).forEach(x => { const bad = !x.value.trim() || (x.type === 'email' && !/^\S+@\S+\.\S+$/.test(x.value)); x.parentElement.classList.toggle('err', bad); if (bad) ok = false; });
+    if (!ok) { toast('Please complete all fields'); return; }
+    location.href = `mailto:office@netenpaatil.in?subject=${encodeURIComponent('Enquiry from ' + f.name.value)}&body=${encodeURIComponent(f.message.value + '\n\n' + f.name.value + '\n' + f.email.value)}`;
+    toast('Opening your email app'); f.reset();
+  });
+  $$('#form input,#form textarea').forEach(x => x.addEventListener('input', () => x.parentElement.classList.remove('err')));
+
+  $$('.rv,.rule,[data-frame]').forEach(el => io.observe(el));
+  onScroll();
+})();
+</script>
+</body>
+</html>
